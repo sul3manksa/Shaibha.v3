@@ -146,7 +146,7 @@ export default function Dashboard() {
               <TrendingUp className="h-4 w-4" />
             </div>
           </div>
-          <p className="text-2xl font-semibold text-emerald-600">{stats.goldReceived.toFixed(1)}g</p>
+          <p className="text-2xl font-semibold text-emerald-600">{stats.goldReceived.toFixed(3)}g</p>
           <p className="text-sm text-slate-500">Incoming inventory</p>
         </Card>
         <Card className="space-y-3">
@@ -156,7 +156,7 @@ export default function Dashboard() {
               <TrendingDown className="h-4 w-4" />
             </div>
           </div>
-          <p className="text-2xl font-semibold text-rose-600">{stats.goldGiven.toFixed(1)}g</p>
+          <p className="text-2xl font-semibold text-rose-600">{stats.goldGiven.toFixed(3)}g</p>
           <p className="text-sm text-slate-500">Outgoing inventory</p>
         </Card>
         <Card className="space-y-3">
@@ -167,7 +167,7 @@ export default function Dashboard() {
             </div>
           </div>
           <p className={`text-2xl font-semibold ${stats.balance >= 0 ? 'text-amber-700' : 'text-rose-600'}`}>
-            {stats.balance.toFixed(1)}g
+            {stats.balance.toFixed(3)}g
           </p>
           <p className="text-sm text-slate-500">Current gold balance</p>
         </Card>
@@ -201,7 +201,7 @@ export default function Dashboard() {
                     </div>
                     <div className="text-left sm:text-right">
                       <span className={`text-sm font-semibold ${entry.direction === 'receive' ? 'text-emerald-600' : 'text-rose-600'}`}>
-                        {entry.direction === 'receive' ? '+' : '-'} {Number(entry.weight21k ?? 0).toFixed(2)}g
+                        {entry.direction === 'receive' ? '+' : '-'} {Number(entry.weight21k ?? 0).toFixed(3)}g
                       </span>
                     </div>
                   </div>
@@ -237,7 +237,7 @@ export default function Dashboard() {
                     </div>
                     <div className="text-left sm:text-right">
                       <p className="text-sm font-semibold text-slate-900">{customer.totalTransactions} txn</p>
-                      <p className="text-xs font-semibold text-amber-700">{(customer.balance ?? 0).toFixed(1)}g</p>
+                      <p className="text-xs font-semibold text-amber-700">{(customer.balance ?? 0).toFixed(3)}g</p>
                     </div>
                   </div>
                 </Link>
@@ -256,11 +256,11 @@ export default function Dashboard() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="rounded-2xl bg-slate-50 p-4">
               <p className="text-sm text-slate-600">Total Labour</p>
-              <p className="mt-2 text-2xl font-semibold text-slate-950">{stats.labourTotal.toFixed(2)} SAR</p>
+              <p className="mt-2 text-2xl font-semibold text-slate-950">{stats.labourTotal.toFixed(3)} SAR</p>
             </div>
             <div className="rounded-2xl bg-slate-50 p-4">
               <p className="text-sm text-slate-600">Total VAT</p>
-              <p className="mt-2 text-2xl font-semibold text-slate-950">{stats.vatTotal.toFixed(2)} SAR</p>
+              <p className="mt-2 text-2xl font-semibold text-slate-950">{stats.vatTotal.toFixed(3)} SAR</p>
             </div>
           </div>
         </Card>
@@ -277,15 +277,15 @@ export default function Dashboard() {
             </div>
             <div className="rounded-2xl bg-slate-50 p-4">
               <p className="text-sm text-slate-600">This month&apos;s labour</p>
-              <p className="mt-2 text-2xl font-semibold text-slate-950">SAR {stats.monthLabour.toFixed(2)}</p>
+              <p className="mt-2 text-2xl font-semibold text-slate-950">SAR {stats.monthLabour.toFixed(3)}</p>
             </div>
             <div className="rounded-2xl bg-slate-50 p-4">
               <p className="text-sm text-slate-600">This month&apos;s gold received</p>
-              <p className="mt-2 text-2xl font-semibold text-green-600">{stats.monthGoldReceived.toFixed(2)}g</p>
+              <p className="mt-2 text-2xl font-semibold text-green-600">{stats.monthGoldReceived.toFixed(3)}g</p>
             </div>
             <div className="rounded-2xl bg-slate-50 p-4">
               <p className="text-sm text-slate-600">This month&apos;s gold given</p>
-              <p className="mt-2 text-2xl font-semibold text-rose-600">{stats.monthGoldGiven.toFixed(2)}g</p>
+              <p className="mt-2 text-2xl font-semibold text-rose-600">{stats.monthGoldGiven.toFixed(3)}g</p>
             </div>
           </div>
         </Card>

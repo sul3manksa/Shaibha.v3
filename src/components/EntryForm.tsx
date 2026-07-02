@@ -17,6 +17,7 @@ import { Modal } from './ui/Modal'
 import { compressImageFile, formatBytes } from '../utils/imageCompression'
 import { getDateInputValue } from '../utils/date'
 import { ZoomableImage } from './ui/ZoomableImage'
+import { convertWeight, formatGoldValue, parseGoldValue, roundGoldValue } from '../utils/gold'
 
 interface EntryFormProps {
   entry: Entry | null
@@ -102,32 +103,33 @@ export function EntryForm({ entry, customers, settings, onSave, onCancel }: Entr
 
   const handleFieldChange = (field: keyof EntryFormValues, value: string | number | boolean | string[]) => {
     const normalizedValue = value
-    const formula = formulaMethods[(formData.formulaMethod as keyof typeof formulaMethods) ?? 'method1']
+    const goldInputValue = typeof value === 'string' || typeof value === 'number' ? value : ''
+    const selectedFormulaMethod = field === 'formulaMethod' ? (value as keyof typeof formulaMethods) : (formData.formulaMethod as keyof typeof formulaMethods)
 
     let nextWeight24k = formData.weight24k
     let nextWeight21k = formData.weight21k
     let nextLabourAmount = formData.labourAmount
 
     if (field === 'weight24k') {
-      const parsedValue = Number(value)
-      nextWeight21k = parsedValue > 0 ? String(parsedValue * formula.factor) : ''
+      const parsedValue = parseGoldValue(goldInputValue)
+      nextWeight21k = parsedValue > 0 ? String(convertWeight(parsedValue, selectedFormulaMethod ?? 'method1', 'to21k')) : ''
       nextWeight24k = typeof normalizedValue === 'string' || typeof normalizedValue === 'number' ? normalizedValue : ''
     } else if (field === 'weight21k') {
-      const parsedValue = Number(value)
-      nextWeight24k = parsedValue > 0 ? String(parsedValue * formula.reverseFactor) : ''
+      const parsedValue = parseGoldValue(goldInputValue)
+      nextWeight24k = parsedValue > 0 ? String(convertWeight(parsedValue, selectedFormulaMethod ?? 'method1', 'to24k')) : ''
       nextWeight21k = typeof normalizedValue === 'string' || typeof normalizedValue === 'number' ? normalizedValue : ''
     } else if (field === 'formulaMethod') {
-      const current24k = Number(formData.weight24k)
-      const current21k = Number(formData.weight21k)
+      const current24k = parseGoldValue(formData.weight24k)
+      const current21k = parseGoldValue(formData.weight21k)
       if (current24k > 0) {
-        nextWeight21k = String(current24k * formula.factor)
+        nextWeight21k = String(convertWeight(current24k, selectedFormulaMethod ?? 'method1', 'to21k'))
       } else if (current21k > 0) {
-        nextWeight24k = String(current21k * formula.reverseFactor)
+        nextWeight24k = String(convertWeight(current21k, selectedFormulaMethod ?? 'method1', 'to24k'))
       }
     } else if (field === 'labourWeight21k' || field === 'labourRate') {
-      const labourWeight = Number(field === 'labourWeight21k' ? value : formData.labourWeight21k)
-      const labourRate = Number(field === 'labourRate' ? value : formData.labourRate)
-      nextLabourAmount = labourWeight > 0 && labourRate > 0 ? String(labourWeight * labourRate) : ''
+      const labourWeight = parseGoldValue(field === 'labourWeight21k' ? goldInputValue : formData.labourWeight21k)
+      const labourRate = parseGoldValue(field === 'labourRate' ? goldInputValue : formData.labourRate)
+      nextLabourAmount = labourWeight > 0 && labourRate > 0 ? String(roundGoldValue(labourWeight * labourRate)) : ''
     }
 
     updateField(field as keyof EntryFormValues, normalizedValue as never)
@@ -136,6 +138,9 @@ export function EntryForm({ entry, customers, settings, onSave, onCancel }: Entr
     if (field === 'weight24k' || field === 'weight21k' || field === 'formulaMethod') {
       setValue('weight24k', nextWeight24k as never)
       setValue('weight21k', nextWeight21k as never)
+      if (formData.entryMode === 'both') {
+        setValue('labourWeight21k', nextWeight21k as never)
+      }
     }
 
     if (field === 'labourWeight21k' || field === 'labourRate') {
@@ -191,9 +196,7 @@ export function EntryForm({ entry, customers, settings, onSave, onCancel }: Entr
   const grandTotal = calculateGrandTotal()
 
   const formatDisplayValue = (value: number | string | null | undefined) => {
-    const parsed = typeof value === 'number' ? value : Number.parseFloat(String(value ?? '0'))
-    if (!Number.isFinite(parsed)) return '0'
-    return parsed.toString()
+    return formatGoldValue(value)
   }
 
   useEffect(() => {
@@ -261,7 +264,7 @@ export function EntryForm({ entry, customers, settings, onSave, onCancel }: Entr
                   key={value}
                   type="button"
                   onClick={() => handleFieldChange('direction', value)}
-                  className={`flex-1 rounded-2xl border px-4 py-3 text-sm font-medium transition ${formData.direction === value ? 'border-gold bg-gold text-black' : 'border-slate-200 bg-white text-slate-700 hover:border-gold'}`}
+                  className={`flex-1 rounded-2xl border px-4 py-3 text-sm font-semibold transition ${formData.direction === value ? 'border-emerald-500/40 bg-[#0f172a] text-white shadow-[0_0_0_1px_rgba(16,185,129,0.35),0_0_16px_rgba(16,185,129,0.16)] dark:border-emerald-400/50 dark:bg-[#0f172a] dark:text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'}`}
                 >
                   {value === 'receive' ? t('entryForm.goldReceived') : t('entryForm.goldGiven')}
                 </button>
@@ -280,7 +283,7 @@ export function EntryForm({ entry, customers, settings, onSave, onCancel }: Entr
                   key={option.value}
                   type="button"
                   onClick={() => handleFieldChange('entryMode', option.value)}
-                  className={`rounded-2xl border px-4 py-3 text-sm font-medium transition ${formData.entryMode === option.value ? 'border-gold bg-gold text-black' : 'border-slate-200 bg-white text-slate-700 hover:border-gold'}`}
+                  className={`rounded-2xl border px-4 py-3 text-sm font-semibold transition ${formData.entryMode === option.value ? 'border-emerald-500/40 bg-[#0f172a] text-white shadow-[0_0_0_1px_rgba(16,185,129,0.35),0_0_16px_rgba(16,185,129,0.16)] dark:border-emerald-400/50 dark:bg-[#0f172a] dark:text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'}`}
                 >
                   {option.label}
                 </button>
@@ -299,7 +302,7 @@ export function EntryForm({ entry, customers, settings, onSave, onCancel }: Entr
                 key={key}
                 type="button"
                 onClick={() => handleFieldChange('formulaMethod', key)}
-                className={`rounded-2xl border px-4 py-3 text-sm font-medium transition ${formData.formulaMethod === key ? 'border-gold bg-gold text-black' : 'border-slate-200 bg-white text-slate-700 hover:border-gold'}`}
+                className={`rounded-2xl border px-4 py-3 text-sm font-semibold transition ${formData.formulaMethod === key ? 'border-emerald-500/40 bg-[#0f172a] text-white shadow-[0_0_0_1px_rgba(16,185,129,0.35),0_0_16px_rgba(16,185,129,0.16)] dark:border-emerald-400/50 dark:bg-[#0f172a] dark:text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'}`}
               >
                 {value.label.replace('Method 1: ', '').replace('Method 2: ', '').replace('Method 3: ', '')}
               </button>

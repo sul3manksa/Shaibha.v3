@@ -15,7 +15,7 @@ export function Sidebar() {
   })
 
   return (
-    <aside className="hidden h-full w-72 shrink-0 flex-col gap-3 rounded-[32px] border border-slate-200/70 bg-white/90 p-4 shadow-[0_18px_45px_rgba(15,23,42,0.08)] backdrop-blur-xl dark:border-slate-700/80 dark:bg-slate-900/80 lg:flex">
+    <aside className="hidden h-full w-72 shrink-0 flex-col gap-3 rounded-[32px] border border-slate-200/70 bg-white p-4 shadow-[0_18px_45px_rgba(15,23,42,0.08)] backdrop-blur-xl dark:border-slate-700/80 dark:bg-[#0f172a] lg:flex">
       <div className="rounded-[24px] bg-gradient-to-br from-emerald-600 via-emerald-500 to-emerald-700 p-4 text-white shadow-lg shadow-emerald-600/20">
         <p className="text-[10px] uppercase tracking-[0.45em] text-emerald-100">Shaibah Warsha</p>
         <h1 className="mt-3 text-2xl font-semibold tracking-tight">{isUrdu ? 'گولڈ ورکشاپ' : 'Gold Workshop'}</h1>

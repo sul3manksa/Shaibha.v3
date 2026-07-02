@@ -234,19 +234,19 @@ export default function Customers() {
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="rounded-3xl border border-gold/20 bg-gold/5 p-4">
                 <p className="text-sm text-slate-500">Gold received</p>
-                <p className="mt-1 text-xl font-semibold text-gold">{totals.received.toFixed(1)}g</p>
+                <p className="mt-1 text-xl font-semibold text-gold">{totals.received.toFixed(3)}g</p>
               </div>
               <div className="rounded-3xl border border-slate-200 bg-white p-4">
                 <p className="text-sm text-slate-500">Gold given</p>
-                <p className="mt-1 text-xl font-semibold text-slate-950">{totals.given.toFixed(1)}g</p>
+                <p className="mt-1 text-xl font-semibold text-slate-950">{totals.given.toFixed(3)}g</p>
               </div>
               <div className="rounded-3xl border border-slate-200 bg-white p-4">
                 <p className="text-sm text-slate-500">Labour total</p>
-                <p className="mt-1 text-xl font-semibold text-slate-950">{totals.labour.toFixed(2)} SAR</p>
+                <p className="mt-1 text-xl font-semibold text-slate-950">{totals.labour.toFixed(3)} SAR</p>
               </div>
               <div className="rounded-3xl border border-slate-200 bg-white p-4">
                 <p className="text-sm text-slate-500">Balance</p>
-                <p className={`mt-1 text-xl font-semibold ${totals.balance >= 0 ? 'text-green-600' : 'text-rose-600'}`}>{totals.balance.toFixed(1)}g</p>
+                <p className={`mt-1 text-xl font-semibold ${totals.balance >= 0 ? 'text-green-600' : 'text-rose-600'}`}>{totals.balance.toFixed(3)}g</p>
               </div>
             </div>
           </Card>
@@ -304,41 +304,41 @@ export default function Customers() {
                 <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                   <div className="rounded-3xl border border-gold/20 bg-gold/5 p-4">
                     <p className="text-sm text-slate-500">Total Gold Received</p>
-                    <p className="mt-1 text-xl font-semibold text-gold">{selectedCustomerTotals.goldReceived.toFixed(1)}g</p>
+                    <p className="mt-1 text-xl font-semibold text-gold">{selectedCustomerTotals.goldReceived.toFixed(3)}g</p>
                   </div>
                   <div className="rounded-3xl border border-slate-200 bg-white p-4">
                     <p className="text-sm text-slate-500">Total Gold Given</p>
-                    <p className="mt-1 text-xl font-semibold text-slate-950">{selectedCustomerTotals.goldGiven.toFixed(1)}g</p>
+                    <p className="mt-1 text-xl font-semibold text-slate-950">{selectedCustomerTotals.goldGiven.toFixed(3)}g</p>
                   </div>
                   <div className="rounded-3xl border border-slate-200 bg-white p-4">
                     <p className="text-sm text-slate-500">Net Gold Balance</p>
-                    <p className={`mt-1 text-xl font-semibold ${selectedCustomerTotals.netBalance >= 0 ? 'text-green-600' : 'text-rose-600'}`}>{selectedCustomerTotals.netBalance.toFixed(1)}g</p>
+                    <p className={`mt-1 text-xl font-semibold ${selectedCustomerTotals.netBalance >= 0 ? 'text-green-600' : 'text-rose-600'}`}>{selectedCustomerTotals.netBalance.toFixed(3)}g</p>
                   </div>
                   <div className="rounded-3xl border border-slate-200 bg-white p-4">
                     <p className="text-sm text-slate-500">Total Labour Amount</p>
-                    <p className="mt-1 text-xl font-semibold text-slate-950">{selectedCustomerTotals.labour.toFixed(2)} SAR</p>
+                    <p className="mt-1 text-xl font-semibold text-slate-950">{selectedCustomerTotals.labour.toFixed(3)} SAR</p>
                   </div>
                   <div className="rounded-3xl border border-slate-200 bg-white p-4">
                     <p className="text-sm text-slate-500">Total VAT</p>
-                    <p className="mt-1 text-xl font-semibold text-slate-950">{selectedCustomerTotals.vat.toFixed(2)} SAR</p>
+                    <p className="mt-1 text-xl font-semibold text-slate-950">{selectedCustomerTotals.vat.toFixed(3)} SAR</p>
                   </div>
                   <div className="rounded-3xl border border-slate-200 bg-white p-4">
                     <p className="text-sm text-slate-500">Total Grand Total</p>
-                    <p className="mt-1 text-xl font-semibold text-slate-950">{selectedCustomerTotals.grandTotal.toFixed(2)} SAR</p>
+                    <p className="mt-1 text-xl font-semibold text-slate-950">{selectedCustomerTotals.grandTotal.toFixed(3)} SAR</p>
                   </div>
                 </div>
 
                 <div className="grid gap-3 md:grid-cols-2">
                   <div className="rounded-3xl border border-slate-200 bg-white p-4">
                     <p className="text-sm text-slate-500">Money still owed</p>
-                    <p className="mt-1 text-xl font-semibold text-slate-950">{selectedCustomerTotals.moneyOwed.toFixed(2)} SAR</p>
+                    <p className="mt-1 text-xl font-semibold text-slate-950">{selectedCustomerTotals.moneyOwed.toFixed(3)} SAR</p>
                   </div>
                   <div className="rounded-3xl border border-slate-200 bg-white p-4">
                     <p className="text-sm text-slate-500">Gold still owed</p>
                     <p className={`mt-1 text-xl font-semibold ${selectedCustomerTotals.netBalance >= 0 ? 'text-green-600' : 'text-rose-600'}`}>
                       {selectedCustomerTotals.netBalance >= 0
-                        ? `Customer still has ${selectedCustomerTotals.netBalance.toFixed(1)}g with us.`
-                        : `We gave extra gold / customer owes ${Math.abs(selectedCustomerTotals.netBalance).toFixed(1)}g.`}
+                        ? `Customer still has ${selectedCustomerTotals.netBalance.toFixed(3)}g with us.`
+                        : `We gave extra gold / customer owes ${Math.abs(selectedCustomerTotals.netBalance).toFixed(3)}g.`}
                     </p>
                   </div>
                 </div>
@@ -353,11 +353,11 @@ export default function Customers() {
                           <td className="px-4 py-4 text-sm text-slate-700">{entry.direction === 'receive' ? 'Gold Received' : 'Gold Given'}</td>
                           <td className="px-4 py-4 text-sm text-slate-700">{entry.entryMode === 'gold' ? 'Gold Only' : entry.entryMode === 'labour' ? 'Labour Only' : 'Gold + Labour'}</td>
                           <td className="px-4 py-4 text-sm text-slate-700">{entry.formulaMethod === 'method1' ? '×1.14' : entry.formulaMethod === 'method2' ? '×1.142' : '×(24/21)'}</td>
-                          <td className="px-4 py-4 text-sm text-slate-700">{entry.weight24k.toFixed(2)}</td>
-                          <td className="px-4 py-4 text-sm text-slate-700">{entry.weight21k.toFixed(2)}</td>
-                          <td className="px-4 py-4 text-sm text-slate-700">{entry.labourAmount.toFixed(2)}</td>
-                          <td className="px-4 py-4 text-sm text-slate-700">{entry.vatAmount.toFixed(2)}</td>
-                          <td className="px-4 py-4 text-sm text-slate-700">{entry.grandTotal.toFixed(2)}</td>
+                          <td className="px-4 py-4 text-sm text-slate-700">{entry.weight24k.toFixed(3)}</td>
+                          <td className="px-4 py-4 text-sm text-slate-700">{entry.weight21k.toFixed(3)}</td>
+                          <td className="px-4 py-4 text-sm text-slate-700">{entry.labourAmount.toFixed(3)}</td>
+                          <td className="px-4 py-4 text-sm text-slate-700">{entry.vatAmount.toFixed(3)}</td>
+                          <td className="px-4 py-4 text-sm text-slate-700">{entry.grandTotal.toFixed(3)}</td>
                           <td className="px-4 py-4 text-sm text-slate-700">{entry.invoiceNumber || '—'}</td>
                           <td className="px-4 py-4 text-sm text-slate-700">{entry.notes || '—'}</td>
                         </tr>

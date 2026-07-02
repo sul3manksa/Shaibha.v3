@@ -59,9 +59,9 @@ export default function CustomerLedger() {
                 <Card className="h-full transition hover:-translate-y-1 hover:shadow-lg">
                   <div className="flex items-start justify-between gap-3 mb-4">
                     <div className="flex-1">
-                      <h2 className="text-lg font-semibold text-slate-950">{customer.fullName}</h2>
-                      <p className="mt-1 text-sm text-slate-600">{customer.phoneNumber}</p>
-                      <p className="mt-1 text-sm text-slate-500">{customer.city}</p>
+                      <h2 className="text-lg font-semibold text-slate-950 dark:text-white">{customer.fullName}</h2>
+                      <p className="mt-1 text-[0.95rem] text-slate-600 dark:text-slate-300">{customer.phoneNumber}</p>
+                      <p className="mt-1 text-[0.95rem] text-slate-500 dark:text-slate-400">{customer.city}</p>
                     </div>
                     <div className="rounded-full bg-gold/10 p-2 text-gold">
                       <ChevronRight className="h-5 w-5" />
@@ -70,22 +70,22 @@ export default function CustomerLedger() {
                   {summary && (
                     <div className="grid grid-cols-2 gap-3 border-t border-slate-200 pt-4 text-sm">
                       <div>
-                        <p className="text-slate-500 text-xs">Balance</p>
+                        <p className="text-slate-500 text-sm">Balance</p>
                         <p className={`font-semibold ${summary.balance >= 0 ? 'text-gold' : 'text-rose-600'}`}>
-                          {summary.balance.toFixed(1)}g
+                          {summary.balance.toFixed(3)}g
                         </p>
                       </div>
                       <div>
-                        <p className="text-slate-500 text-xs">Transactions</p>
-                        <p className="font-semibold text-slate-900">{summary.totalTransactions}</p>
+                        <p className="text-slate-500 text-sm">Transactions</p>
+                        <p className="font-semibold text-slate-900 dark:text-white">{summary.totalTransactions}</p>
                       </div>
                       <div>
-                        <p className="text-slate-500 text-xs">Received</p>
-                        <p className="font-semibold text-slate-900">{summary.goldReceivedTotal.toFixed(1)}g</p>
+                        <p className="text-slate-500 text-sm">Received</p>
+                        <p className="font-semibold text-slate-900 dark:text-white">{summary.goldReceivedTotal.toFixed(3)}g</p>
                       </div>
                       <div>
-                        <p className="text-slate-500 text-xs">Given</p>
-                        <p className="font-semibold text-slate-900">{summary.goldGivenTotal.toFixed(1)}g</p>
+                        <p className="text-slate-500 text-sm">Given</p>
+                        <p className="font-semibold text-slate-900 dark:text-white">{summary.goldGivenTotal.toFixed(3)}g</p>
                       </div>
                     </div>
                   )}

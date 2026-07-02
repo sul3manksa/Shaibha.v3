@@ -21,13 +21,13 @@ export function CustomerCard({ customer, onEdit, onDelete, onView }: CustomerCar
   }
 
   return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-soft">
+    <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft dark:border-slate-700 dark:bg-slate-900">
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-1 items-center gap-3 cursor-pointer" onClick={handleView}>
           {customer.photo ? <img src={customer.photo} alt={customer.fullName} className="h-12 w-12 rounded-full object-cover" /> : <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gold/10 text-sm font-semibold text-gold">{customer.fullName.charAt(0).toUpperCase()}</div>}
           <div>
-            <p className="text-sm font-semibold text-slate-950">{customer.fullName}</p>
-            <p className="mt-1 text-sm text-slate-600">{customer.city}</p>
+            <p className="text-base font-semibold text-slate-950 dark:text-white">{customer.fullName}</p>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{customer.city}</p>
           </div>
         </div>
         <button
@@ -39,7 +39,7 @@ export function CustomerCard({ customer, onEdit, onDelete, onView }: CustomerCar
         </button>
       </div>
 
-      <div className="mt-4 space-y-3 text-sm text-slate-600">
+      <div className="mt-4 space-y-3 text-[0.95rem] text-slate-600 dark:text-slate-300">
         <p>
           <span className="font-medium text-slate-900">Phone:</span> {customer.phoneNumber}
         </p>
@@ -52,20 +52,20 @@ export function CustomerCard({ customer, onEdit, onDelete, onView }: CustomerCar
       </div>
 
       {customer.goldReceivedTotal !== undefined && (
-        <div className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-200 pt-4 text-xs">
+        <div className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-200 pt-4 text-sm">
           <div>
             <p className="text-slate-500">Gold Received</p>
-            <p className="font-semibold text-gold">{(customer.goldReceivedTotal ?? 0).toFixed(1)}g</p>
+            <p className="font-semibold text-gold">{(customer.goldReceivedTotal ?? 0).toFixed(3)}g</p>
           </div>
           <div>
             <p className="text-slate-500">Balance</p>
             <p className={`font-semibold ${(customer.balance ?? 0) >= 0 ? 'text-green-600' : 'text-rose-600'}`}>
-              {(customer.balance ?? 0).toFixed(1)}g
+              {(customer.balance ?? 0).toFixed(3)}g
             </p>
           </div>
           <div>
             <p className="text-slate-500">Labour</p>
-            <p className="font-semibold text-slate-900">{(customer.labourTotal ?? 0).toFixed(2)}</p>
+            <p className="font-semibold text-slate-900">{(customer.labourTotal ?? 0).toFixed(3)}</p>
           </div>
           <div>
             <p className="text-slate-500">Transactions</p>

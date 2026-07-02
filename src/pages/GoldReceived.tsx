@@ -115,7 +115,7 @@ export default function GoldReceived() {
                     <td className="px-4 py-4 text-sm font-medium text-slate-900">{formatDisplayDate(entry.date)}</td>
                     <td className="px-4 py-4 text-sm text-slate-700">{customer?.fullName ?? 'Unknown'}</td>
                     <td className="px-4 py-4 text-sm text-slate-700">{entry.goldType}</td>
-                    <td className="px-4 py-4 text-sm text-slate-700">{entry.weight.toFixed(2)} g</td>
+                    <td className="px-4 py-4 text-sm text-slate-700">{entry.weight.toFixed(3)} g</td>
                     <td className="px-4 py-4 text-sm text-slate-700">{entry.purity}</td>
                     <td className="px-4 py-4 text-sm text-slate-700">{entry.description}</td>
                     <td className="px-4 py-4 text-right text-sm text-slate-600">
@@ -145,7 +145,7 @@ export default function GoldReceived() {
                     <span className="rounded-full bg-gold/10 px-3 py-1 text-xs font-semibold text-gold">{entry.goldType}</span>
                   </div>
                   <div className="space-y-2 text-sm text-slate-600">
-                    <p><span className="font-medium text-slate-900">Weight:</span> {entry.weight.toFixed(2)} g</p>
+                    <p><span className="font-medium text-slate-900">Weight:</span> {entry.weight.toFixed(3)} g</p>
                     <p><span className="font-medium text-slate-900">Purity:</span> {entry.purity}</p>
                     <p><span className="font-medium text-slate-900">Description:</span> {entry.description}</p>
                     {entry.notes ? <p><span className="font-medium text-slate-900">Notes:</span> {entry.notes}</p> : null}

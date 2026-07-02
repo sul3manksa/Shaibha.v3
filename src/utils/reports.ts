@@ -239,14 +239,14 @@ export function exportReportToCsv(payload: ReportPayload) {
   lines.push(['Entered By', payload.filters.enteredBy || 'All Users'])
   lines.push([])
   lines.push(['Summary'])
-  lines.push(['Total 24K Received', payload.summary.total24kReceived.toFixed(2)])
-  lines.push(['Total 21K Received', payload.summary.total21kReceived.toFixed(2)])
-  lines.push(['Total 24K Given', payload.summary.total24kGiven.toFixed(2)])
-  lines.push(['Total 21K Given', payload.summary.total21kGiven.toFixed(2)])
-  lines.push(['Net Gold Balance', payload.summary.netGoldBalance.toFixed(2)])
-  lines.push(['Total Labour', payload.summary.totalLabour.toFixed(2)])
-  lines.push(['Total VAT', payload.summary.totalVat.toFixed(2)])
-  lines.push(['Grand Total', payload.summary.grandTotal.toFixed(2)])
+  lines.push(['Total 24K Received', payload.summary.total24kReceived.toFixed(3)])
+  lines.push(['Total 21K Received', payload.summary.total21kReceived.toFixed(3)])
+  lines.push(['Total 24K Given', payload.summary.total24kGiven.toFixed(3)])
+  lines.push(['Total 21K Given', payload.summary.total21kGiven.toFixed(3)])
+  lines.push(['Net Gold Balance', payload.summary.netGoldBalance.toFixed(3)])
+  lines.push(['Total Labour', payload.summary.totalLabour.toFixed(3)])
+  lines.push(['Total VAT', payload.summary.totalVat.toFixed(3)])
+  lines.push(['Grand Total', payload.summary.grandTotal.toFixed(3)])
   lines.push(['Entry Count', String(payload.summary.entryCount)])
   lines.push([])
   lines.push(['Date', 'Customer', 'Direction', 'Entry Mode', '24K (g)', '21K (g)', 'Labour (SAR)', 'VAT (SAR)', 'Grand Total (SAR)', 'Invoice', 'Notes'])
@@ -257,11 +257,11 @@ export function exportReportToCsv(payload: ReportPayload) {
       entry.customerName,
       entry.direction,
       entry.entryMode,
-      entry.weight24k.toFixed(2),
-      entry.weight21k.toFixed(2),
-      entry.labourAmount.toFixed(2),
-      entry.vatAmount.toFixed(2),
-      entry.grandTotal.toFixed(2),
+      entry.weight24k.toFixed(3),
+      entry.weight21k.toFixed(3),
+      entry.labourAmount.toFixed(3),
+      entry.vatAmount.toFixed(3),
+      entry.grandTotal.toFixed(3),
       entry.invoiceNumber,
       entry.notes,
     ])

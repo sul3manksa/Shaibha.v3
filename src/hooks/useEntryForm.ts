@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Entry, EntryFormValues, FormulaMethod } from '../types/entry'
-import { formulaMethods } from '../types/entry'
 import type { WorkshopSettings } from '../types/settings'
+import { convertWeight, parseGoldValue, roundGoldValue } from '../utils/gold'
 
 export function useEntryForm(entry: Entry | null, settings: WorkshopSettings | null) {
   const [formData, setFormData] = useState<EntryFormValues>({
@@ -56,36 +56,41 @@ export function useEntryForm(entry: Entry | null, settings: WorkshopSettings | n
     setFormData((prev) => {
       const updated = { ...prev, [field]: value }
 
-      const formula = formulaMethods[updated.formulaMethod as FormulaMethod]
-      const numericValue = Number(value)
+      const formulaMethod = (updated.formulaMethod as FormulaMethod) ?? 'method1'
+      const numericValue = parseGoldValue(value)
 
       if (updated.entryMode === 'gold' || updated.entryMode === 'both') {
         if (field === 'weight24k') {
-          updated.weight21k = numericValue > 0 ? String(numericValue * formula.factor) : ''
+          updated.weight21k = numericValue > 0 ? String(convertWeight(numericValue, formulaMethod, 'to21k')) : ''
         } else if (field === 'weight21k') {
-          updated.weight24k = numericValue > 0 ? String(numericValue * formula.reverseFactor) : ''
+          updated.weight24k = numericValue > 0 ? String(convertWeight(numericValue, formulaMethod, 'to24k')) : ''
         } else if (field === 'formulaMethod') {
-          const current24k = Number(updated.weight24k)
-          const current21k = Number(updated.weight21k)
+          const current24k = parseGoldValue(updated.weight24k)
+          const current21k = parseGoldValue(updated.weight21k)
           if (current24k > 0) {
-            updated.weight21k = String(current24k * formula.factor)
+            updated.weight21k = String(convertWeight(current24k, formulaMethod, 'to21k'))
           } else if (current21k > 0) {
-            updated.weight24k = String(current21k * formula.reverseFactor)
+            updated.weight24k = String(convertWeight(current21k, formulaMethod, 'to24k'))
           }
+        }
+
+        if (updated.entryMode === 'both' && (field === 'weight24k' || field === 'weight21k' || field === 'formulaMethod' || field === 'entryMode')) {
+          const nextLabourWeight = parseGoldValue(updated.weight21k)
+          updated.labourWeight21k = nextLabourWeight > 0 ? String(nextLabourWeight) : ''
         }
       }
 
       if (updated.entryMode === 'labour' || updated.entryMode === 'both') {
-        if (field === 'labourWeight21k' || field === 'labourRate') {
-          const labourWeight = Number(updated.labourWeight21k)
-          const labourRate = Number(updated.labourRate)
-          updated.labourAmount = labourWeight > 0 && labourRate > 0 ? String(labourWeight * labourRate) : ''
+        if (field === 'labourWeight21k' || field === 'labourRate' || (updated.entryMode === 'both' && (field === 'weight24k' || field === 'weight21k' || field === 'formulaMethod' || field === 'entryMode'))) {
+          const labourWeight = parseGoldValue(updated.labourWeight21k)
+          const labourRate = parseGoldValue(updated.labourRate)
+          updated.labourAmount = labourWeight > 0 && labourRate > 0 ? String(roundGoldValue(labourWeight * labourRate)) : ''
         }
       }
 
       if (updated.vatEnabled && settings) {
-        const labourAmount = Number(updated.labourAmount)
-        updated.vatAmount = labourAmount > 0 ? String(labourAmount * (settings.vatPercentage / 100)) : ''
+        const labourAmount = parseGoldValue(updated.labourAmount)
+        updated.vatAmount = labourAmount > 0 ? String(roundGoldValue(labourAmount * (settings.vatPercentage / 100))) : ''
       } else {
         updated.vatAmount = 0
       }

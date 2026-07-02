@@ -12,8 +12,8 @@ import { useEntries } from '../hooks/useEntries'
 
 function formatDisplayValue(value: number | string | null | undefined) {
   const parsed = typeof value === 'number' ? value : Number.parseFloat(String(value ?? '0'))
-  if (!Number.isFinite(parsed)) return '0'
-  return parsed.toString()
+  if (!Number.isFinite(parsed)) return '0.000'
+  return parsed.toFixed(3)
 }
 
 export default function EntriesPage() {
@@ -143,23 +143,23 @@ export default function EntriesPage() {
               {entries.map((entry) => {
                 const customer = customers.find((item) => item.id === entry.customerId)
                 return (
-                  <tr key={entry.id} className="border-b border-slate-200 last:border-b-0">
-                    <td className="px-4 py-4 text-sm font-medium text-slate-900">{formatDisplayDate(entry.date)}</td>
-                    <td className="px-4 py-4 text-sm text-slate-700">{customer?.fullName ?? 'Unknown'}</td>
-                    <td className="px-4 py-4 text-sm text-slate-700">{entry.direction === 'receive' ? 'Gold Received' : 'Gold Given'}</td>
-                    <td className="px-4 py-4 text-sm text-slate-700">{entry.entryMode === 'gold' ? 'Gold Only' : entry.entryMode === 'labour' ? 'Labour Only' : 'Gold + Labour'}</td>
-                    <td className="px-4 py-4 text-sm text-slate-700">{entry.formulaMethod ? (entry.formulaMethod === 'method1' ? '×1.14' : entry.formulaMethod === 'method2' ? '×1.142' : '×(24/21)') : '—'}</td>
-                    <td className="px-4 py-4 text-sm text-slate-700">{formatDisplayValue(entry.weight24k)}</td>
-                    <td className="px-4 py-4 text-sm text-slate-700">{formatDisplayValue(entry.weight21k)}</td>
-                    <td className="px-4 py-4 text-sm text-slate-700">{formatDisplayValue(entry.labourWeight21k)}</td>
-                    <td className="px-4 py-4 text-sm text-slate-700">{formatDisplayValue(entry.labourRate)}</td>
-                    <td className="px-4 py-4 text-sm text-slate-700">{formatDisplayValue(entry.labourAmount)}</td>
-                    <td className="px-4 py-4 text-sm text-slate-700">{formatDisplayValue(entry.vatAmount)}</td>
-                    <td className="px-4 py-4 text-sm font-semibold text-slate-950">{formatDisplayValue(entry.grandTotal)}</td>
-                    <td className="px-4 py-4 text-sm text-slate-700">{entry.invoiceNumber || '—'}</td>
-                    <td className="px-4 py-4 text-sm text-slate-700">{entry.notes ? 'Yes' : '—'}</td>
-                    <td className="px-4 py-4 text-sm text-slate-700">{entry.photos?.length ? `${entry.photos.length} photo${entry.photos.length > 1 ? 's' : ''}` : '—'}</td>
-                    <td className="px-4 py-4 text-right text-sm text-slate-600">
+                  <tr key={entry.id} className="border-b border-slate-200 last:border-b-0 dark:border-slate-700">
+                    <td className="px-4 py-4 text-[0.95rem] font-semibold text-slate-900 dark:text-white">{formatDisplayDate(entry.date)}</td>
+                    <td className="px-4 py-4 text-[0.95rem] text-slate-700 dark:text-slate-300">{customer?.fullName ?? 'Unknown'}</td>
+                    <td className="px-4 py-4 text-[0.95rem] text-slate-700 dark:text-slate-300">{entry.direction === 'receive' ? 'Gold Received' : 'Gold Given'}</td>
+                    <td className="px-4 py-4 text-[0.95rem] text-slate-700 dark:text-slate-300">{entry.entryMode === 'gold' ? 'Gold Only' : entry.entryMode === 'labour' ? 'Labour Only' : 'Gold + Labour'}</td>
+                    <td className="px-4 py-4 text-[0.95rem] text-slate-700 dark:text-slate-300">{entry.formulaMethod ? (entry.formulaMethod === 'method1' ? '×1.14' : entry.formulaMethod === 'method2' ? '×1.142' : '×(24/21)') : '—'}</td>
+                    <td className="px-4 py-4 text-[0.95rem] text-slate-700 dark:text-slate-300">{formatDisplayValue(entry.weight24k)}</td>
+                    <td className="px-4 py-4 text-[0.95rem] text-slate-700 dark:text-slate-300">{formatDisplayValue(entry.weight21k)}</td>
+                    <td className="px-4 py-4 text-[0.95rem] text-slate-700 dark:text-slate-300">{formatDisplayValue(entry.labourWeight21k)}</td>
+                    <td className="px-4 py-4 text-[0.95rem] text-slate-700 dark:text-slate-300">{formatDisplayValue(entry.labourRate)}</td>
+                    <td className="px-4 py-4 text-[0.95rem] text-slate-700 dark:text-slate-300">{formatDisplayValue(entry.labourAmount)}</td>
+                    <td className="px-4 py-4 text-[0.95rem] text-slate-700 dark:text-slate-300">{formatDisplayValue(entry.vatAmount)}</td>
+                    <td className="px-4 py-4 text-[0.95rem] font-semibold text-slate-950 dark:text-white">{formatDisplayValue(entry.grandTotal)}</td>
+                    <td className="px-4 py-4 text-[0.95rem] text-slate-700 dark:text-slate-300">{entry.invoiceNumber || '—'}</td>
+                    <td className="px-4 py-4 text-[0.95rem] text-slate-700 dark:text-slate-300">{entry.notes ? 'Yes' : '—'}</td>
+                    <td className="px-4 py-4 text-[0.95rem] text-slate-700 dark:text-slate-300">{entry.photos?.length ? `${entry.photos.length} photo${entry.photos.length > 1 ? 's' : ''}` : '—'}</td>
+                    <td className="px-4 py-4 text-right text-[0.95rem] text-slate-600 dark:text-slate-300">
                       <button className="mr-2 rounded-2xl bg-slate-100 p-2 text-slate-700 transition hover:bg-slate-200" onClick={() => openEdit(entry)} title="Edit">
                         ✎
                       </button>

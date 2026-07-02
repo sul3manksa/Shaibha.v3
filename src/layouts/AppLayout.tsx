@@ -15,7 +15,7 @@ export function AppLayout() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-transparent text-slate-900 transition-colors duration-200 dark:text-slate-100" dir={dir}>
+    <div className="min-h-screen bg-white text-slate-900 transition-colors duration-200 dark:bg-[#020617] dark:text-slate-100" dir={dir}>
       <Topbar />
       <div className="mx-auto flex min-h-[calc(100vh-88px)] max-w-[1500px] flex-col gap-4 px-3 py-4 sm:px-4 sm:py-5 lg:flex-row lg:items-start lg:gap-6 lg:px-6 lg:py-6">
         <Sidebar />

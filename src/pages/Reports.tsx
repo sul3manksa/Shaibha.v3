@@ -222,10 +222,10 @@ export default function Reports() {
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {[
-          { label: t('reports.total24kReceived'), value: `${reportPayload.summary.total24kReceived.toFixed(2)}g`, accent: 'text-gold' },
-          { label: t('reports.total21kReceived'), value: `${reportPayload.summary.total21kReceived.toFixed(2)}g`, accent: 'text-green-600' },
-          { label: t('reports.total24kGiven'), value: `${reportPayload.summary.total24kGiven.toFixed(2)}g`, accent: 'text-rose-600' },
-          { label: t('reports.total21kGiven'), value: `${reportPayload.summary.total21kGiven.toFixed(2)}g`, accent: 'text-slate-900' },
+          { label: t('reports.total24kReceived'), value: `${reportPayload.summary.total24kReceived.toFixed(3)}g`, accent: 'text-gold' },
+          { label: t('reports.total21kReceived'), value: `${reportPayload.summary.total21kReceived.toFixed(3)}g`, accent: 'text-green-600' },
+          { label: t('reports.total24kGiven'), value: `${reportPayload.summary.total24kGiven.toFixed(3)}g`, accent: 'text-rose-600' },
+          { label: t('reports.total21kGiven'), value: `${reportPayload.summary.total21kGiven.toFixed(3)}g`, accent: 'text-slate-900' },
         ].map((stat) => (
           <Card key={stat.label} className="space-y-2">
             <p className="text-sm font-medium text-slate-500">{stat.label}</p>
@@ -236,10 +236,10 @@ export default function Reports() {
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
         {[
-          { label: t('reports.netGoldBalance'), value: `${reportPayload.summary.netGoldBalance.toFixed(2)}g`, accent: reportPayload.summary.netGoldBalance >= 0 ? 'text-gold' : 'text-rose-600' },
-          { label: t('reports.totalLabour'), value: `SAR ${reportPayload.summary.totalLabour.toFixed(2)}`, accent: 'text-slate-900' },
-          { label: t('reports.totalVat'), value: `SAR ${reportPayload.summary.totalVat.toFixed(2)}`, accent: 'text-slate-900' },
-          { label: t('reports.grandTotal'), value: `SAR ${reportPayload.summary.grandTotal.toFixed(2)}`, accent: 'text-slate-900' },
+          { label: t('reports.netGoldBalance'), value: `${reportPayload.summary.netGoldBalance.toFixed(3)}g`, accent: reportPayload.summary.netGoldBalance >= 0 ? 'text-gold' : 'text-rose-600' },
+          { label: t('reports.totalLabour'), value: `SAR ${reportPayload.summary.totalLabour.toFixed(3)}`, accent: 'text-slate-900' },
+          { label: t('reports.totalVat'), value: `SAR ${reportPayload.summary.totalVat.toFixed(3)}`, accent: 'text-slate-900' },
+          { label: t('reports.grandTotal'), value: `SAR ${reportPayload.summary.grandTotal.toFixed(3)}`, accent: 'text-slate-900' },
           { label: t('reports.entryCount'), value: reportPayload.summary.entryCount.toString(), accent: 'text-slate-900' },
         ].map((stat) => (
           <Card key={stat.label} className="space-y-2">
@@ -278,8 +278,8 @@ export default function Reports() {
           <div className="overflow-x-auto">
             <table className="min-w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-200 text-slate-600">
-                  <th className="px-3 py-3">{t('common.date')}</th>
+                <tr className="border-b border-slate-200 text-slate-700 dark:text-slate-200">
+                  <th className="px-3 py-3 text-[0.95rem]">{t('common.date')}</th>
                   <th className="px-3 py-3">{t('common.customer')}</th>
                   <th className="px-3 py-3">{t('reports.direction')}</th>
                   <th className="px-3 py-3">{t('common.mode')}</th>
@@ -296,18 +296,18 @@ export default function Reports() {
               <tbody>
                 {reportPayload.entries.map((item) => (
                   <tr key={item.id} className="border-b border-slate-100 last:border-b-0">
-                    <td className="px-3 py-3 font-medium text-slate-900">{formatDisplayDate(item.date)}</td>
-                    <td className="px-3 py-3 text-slate-600">{item.customerName}</td>
-                    <td className="px-3 py-3 text-slate-600">{item.direction}</td>
-                    <td className="px-3 py-3 text-slate-600">{item.entryMode}</td>
-                    <td className="px-3 py-3 text-slate-600">{item.weight24k.toFixed(2)}g</td>
-                    <td className="px-3 py-3 text-slate-600">{item.weight21k.toFixed(2)}g</td>
-                    <td className="px-3 py-3 text-slate-600">SAR {item.labourAmount.toFixed(2)}</td>
-                    <td className="px-3 py-3 text-slate-600">SAR {item.vatAmount.toFixed(2)}</td>
-                    <td className="px-3 py-3 font-semibold text-slate-900">SAR {item.grandTotal.toFixed(2)}</td>
-                    <td className="px-3 py-3 text-slate-600">{item.invoiceNumber}</td>
-                    <td className="px-3 py-3 text-slate-600">{item.enteredByName ?? '—'}</td>
-                    <td className="px-3 py-3 text-slate-600">{item.updatedByName ?? '—'}</td>
+                    <td className="px-3 py-3 font-semibold text-slate-900 dark:text-white">{formatDisplayDate(item.date)}</td>
+                    <td className="px-3 py-3 text-slate-600 dark:text-slate-300">{item.customerName}</td>
+                    <td className="px-3 py-3 text-slate-600 dark:text-slate-300">{item.direction}</td>
+                    <td className="px-3 py-3 text-slate-600 dark:text-slate-300">{item.entryMode}</td>
+                    <td className="px-3 py-3 text-slate-600 dark:text-slate-300">{item.weight24k.toFixed(3)}g</td>
+                    <td className="px-3 py-3 text-slate-600 dark:text-slate-300">{item.weight21k.toFixed(3)}g</td>
+                    <td className="px-3 py-3 text-slate-600 dark:text-slate-300">SAR {item.labourAmount.toFixed(3)}</td>
+                    <td className="px-3 py-3 text-slate-600 dark:text-slate-300">SAR {item.vatAmount.toFixed(3)}</td>
+                    <td className="px-3 py-3 font-semibold text-slate-900 dark:text-white">SAR {item.grandTotal.toFixed(3)}</td>
+                    <td className="px-3 py-3 text-slate-600 dark:text-slate-300">{item.invoiceNumber}</td>
+                    <td className="px-3 py-3 text-slate-600 dark:text-slate-300">{item.enteredByName ?? '—'}</td>
+                    <td className="px-3 py-3 text-slate-600 dark:text-slate-300">{item.updatedByName ?? '—'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -334,10 +334,10 @@ export default function Reports() {
             </div>
             <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
               {[
-                ['Total 24K received', `${reportPayload.summary.total24kReceived.toFixed(2)}g`],
-                ['Total 21K received', `${reportPayload.summary.total21kReceived.toFixed(2)}g`],
-                ['Net gold balance', `${reportPayload.summary.netGoldBalance.toFixed(2)}g`],
-                ['Grand total', `SAR ${reportPayload.summary.grandTotal.toFixed(2)}`],
+                ['Total 24K received', `${reportPayload.summary.total24kReceived.toFixed(3)}g`],
+                ['Total 21K received', `${reportPayload.summary.total21kReceived.toFixed(3)}g`],
+                ['Net gold balance', `${reportPayload.summary.netGoldBalance.toFixed(3)}g`],
+                ['Grand total', `SAR ${reportPayload.summary.grandTotal.toFixed(3)}`],
               ].map(([label, value]) => (
                 <div key={label} className="rounded-2xl bg-slate-50 p-4">
                   <p className="text-sm text-slate-600">{label}</p>
@@ -366,10 +366,10 @@ export default function Reports() {
                       <td className="px-3 py-3">{item.customerName}</td>
                       <td className="px-3 py-3">{item.direction}</td>
                       <td className="px-3 py-3">{item.entryMode}</td>
-                      <td className="px-3 py-3">{item.weight21k.toFixed(2)}g</td>
-                      <td className="px-3 py-3">SAR {item.labourAmount.toFixed(2)}</td>
-                      <td className="px-3 py-3">SAR {item.vatAmount.toFixed(2)}</td>
-                      <td className="px-3 py-3 font-semibold">SAR {item.grandTotal.toFixed(2)}</td>
+                      <td className="px-3 py-3">{item.weight21k.toFixed(3)}g</td>
+                      <td className="px-3 py-3">SAR {item.labourAmount.toFixed(3)}</td>
+                      <td className="px-3 py-3">SAR {item.vatAmount.toFixed(3)}</td>
+                      <td className="px-3 py-3 font-semibold">SAR {item.grandTotal.toFixed(3)}</td>
                     </tr>
                   ))}
                 </tbody>

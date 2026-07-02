@@ -1,10 +1,10 @@
 import type { Entry, EntryFormValues } from '../types/entry'
-import { formulaMethods } from '../types/entry'
 import type { WorkshopSettings } from '../types/settings'
 import { defaultSettings, normalizeSettings } from '../types/settings'
 import { syncEntryToLedger, removeEntryFromLedger, clearLedger } from './ledgerService'
 import { getCurrentSessionUser } from './authService'
 import { emitDataChanged } from './dataEvents'
+import { convertWeight, roundGoldValue } from '../utils/gold'
 
 export const ENTRIES_STORAGE_KEY = 'shaibah_entries'
 export const SETTINGS_STORAGE_KEY = 'shaibah_settings'
@@ -48,7 +48,6 @@ export function saveSettings(settings: WorkshopSettings) {
 export function createEntry(values: EntryFormValues, settings: WorkshopSettings): Entry {
   const timestamp = new Date().toISOString()
   const actor = getCurrentSessionUser()
-  const formula = formulaMethods[values.formulaMethod]
 
   let weight24k = Number(values.weight24k ?? 0)
   let weight21k = Number(values.weight21k ?? 0)
@@ -56,22 +55,22 @@ export function createEntry(values: EntryFormValues, settings: WorkshopSettings)
 
   if (values.entryMode === 'gold' || values.entryMode === 'both') {
     if (weight24k > 0 && weight21k === 0) {
-      weight21k = weight24k * formula.factor
+      weight21k = convertWeight(weight24k, values.formulaMethod, 'to21k')
     } else if (weight21k > 0 && weight24k === 0) {
-      weight24k = weight21k * formula.reverseFactor
+      weight24k = convertWeight(weight21k, values.formulaMethod, 'to24k')
     }
   }
 
   if (values.entryMode === 'labour' || values.entryMode === 'both') {
-    labourAmount = Number(values.labourWeight21k ?? 0) * Number(values.labourRate ?? 0)
+    labourAmount = roundGoldValue(Number(values.labourWeight21k ?? 0) * Number(values.labourRate ?? 0))
   }
 
   let vatAmount = 0
   if (values.vatEnabled) {
-    vatAmount = labourAmount * (settings.vatPercentage / 100)
+    vatAmount = roundGoldValue(labourAmount * (settings.vatPercentage / 100))
   }
 
-  const grandTotal = labourAmount + vatAmount
+  const grandTotal = roundGoldValue(labourAmount + vatAmount)
 
   return {
     id: crypto.randomUUID(),
@@ -94,7 +93,6 @@ export function createEntry(values: EntryFormValues, settings: WorkshopSettings)
 
 export function updateEntry(entry: Entry, values: EntryFormValues, settings: WorkshopSettings): Entry {
   const actor = getCurrentSessionUser()
-  const formula = formulaMethods[values.formulaMethod]
 
   let weight24k = Number(values.weight24k ?? 0)
   let weight21k = Number(values.weight21k ?? 0)
@@ -102,22 +100,22 @@ export function updateEntry(entry: Entry, values: EntryFormValues, settings: Wor
 
   if (values.entryMode === 'gold' || values.entryMode === 'both') {
     if (weight24k > 0 && weight21k === 0) {
-      weight21k = weight24k * formula.factor
+      weight21k = convertWeight(weight24k, values.formulaMethod, 'to21k')
     } else if (weight21k > 0 && weight24k === 0) {
-      weight24k = weight21k * formula.reverseFactor
+      weight24k = convertWeight(weight21k, values.formulaMethod, 'to24k')
     }
   }
 
   if (values.entryMode === 'labour' || values.entryMode === 'both') {
-    labourAmount = Number(values.labourWeight21k ?? 0) * Number(values.labourRate ?? 0)
+    labourAmount = roundGoldValue(Number(values.labourWeight21k ?? 0) * Number(values.labourRate ?? 0))
   }
 
   let vatAmount = 0
   if (values.vatEnabled) {
-    vatAmount = labourAmount * (settings.vatPercentage / 100)
+    vatAmount = roundGoldValue(labourAmount * (settings.vatPercentage / 100))
   }
 
-  const grandTotal = labourAmount + vatAmount
+  const grandTotal = roundGoldValue(labourAmount + vatAmount)
 
   return {
     ...entry,

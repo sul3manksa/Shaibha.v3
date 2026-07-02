@@ -42,7 +42,7 @@ export function Topbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 px-3 py-3 backdrop-blur-xl dark:border-slate-700/80 dark:bg-slate-900/90 sm:px-4 lg:px-6">
+      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white px-3 py-3 backdrop-blur-xl dark:border-slate-700/80 dark:bg-[#0f172a] sm:px-4 lg:px-6">
         <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             <button

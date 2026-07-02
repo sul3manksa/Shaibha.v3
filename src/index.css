@@ -7,12 +7,19 @@
   background: #f8fafc;
   color: #111827;
   text-rendering: optimizeLegibility;
+  font-size: 16px;
 }
 
 html.dark {
   color-scheme: dark;
-  background: #0f172a;
-  color: #f9fafb;
+  background: #020617;
+  color: #f8fafc;
+}
+
+html.dark body,
+html.dark #root {
+  background: #020617;
+  color: #f8fafc;
 }
 
 * {
@@ -29,11 +36,13 @@ body {
   background: linear-gradient(135deg, #f8fafc 0%, #f5fbf7 45%, #eefbf2 100%);
   color: #111827;
   transition: background-color 0.25s ease, color 0.25s ease;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 html.dark body {
   background: linear-gradient(135deg, #020617 0%, #0f172a 45%, #111827 100%);
-  color: #f9fafb;
+  color: #f8fafc;
 }
 
 #root {
@@ -92,6 +101,31 @@ html.app-large-text input,
 html.app-large-text textarea,
 html.app-large-text select {
   font-size: 0.95rem;
+}
+
+html.dark [class*="text-slate-"],
+html.dark .text-gold,
+html.dark .text-emerald-600,
+html.dark .text-rose-600,
+html.dark .text-amber-700,
+html.dark .text-green-600,
+html.dark .text-blue-700 {
+  color: #ffffff !important;
+}
+
+html.dark .border-slate-200,
+html.dark .border-slate-300,
+html.dark .border-slate-700 {
+  border-color: rgba(148, 163, 184, 0.45) !important;
+}
+
+html.dark [class*="bg-slate-"],
+html.dark [class*="bg-white"],
+html.dark [class*="bg-emerald-"],
+html.dark [class*="bg-blue-"],
+html.dark [class*="bg-rose-"],
+html.dark [class*="bg-amber-"] {
+  background-color: #0f172a !important;
 }
 
 @media print {

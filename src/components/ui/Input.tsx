@@ -12,8 +12,8 @@ export function Input({ label, className, error, ...props }: InputProps) {
       {label && <span className="font-medium">{label}</span>}
       <input
         className={classNames(
-          'w-full rounded-2xl border bg-white/95 px-4 py-3 text-sm font-medium text-slate-900 outline-none transition-all duration-200 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:shadow-[0_0_0_4px_rgba(22,163,74,0.12)] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-emerald-400 dark:focus:bg-slate-800',
-          error ? 'border-rose-400 focus:border-rose-500 focus:shadow-rose-100/60' : 'border-slate-200',
+          'w-full rounded-2xl border bg-white/95 px-4 py-3.5 text-base font-medium text-slate-900 outline-none transition-all duration-200 placeholder:text-slate-500 focus:border-emerald-600 focus:bg-white focus:shadow-[0_0_0_4px_rgba(22,163,74,0.12)] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-emerald-400 dark:focus:bg-slate-800',
+          error ? 'border-rose-400 focus:border-rose-500 focus:shadow-rose-100/60' : 'border-slate-300',
           className,
         )}
         aria-invalid={Boolean(error)}

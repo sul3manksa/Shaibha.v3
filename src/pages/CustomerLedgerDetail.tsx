@@ -63,11 +63,11 @@ export default function CustomerLedgerDetail() {
         transaction.date,
         transaction.direction === 'receive' ? 'Gold Received' : 'Gold Given',
         transaction.entryMode,
-        transaction.weight24k.toFixed(2),
-        transaction.weight21k.toFixed(2),
-        transaction.labourAmount.toFixed(2),
-        transaction.vatAmount.toFixed(2),
-        transaction.grandTotal.toFixed(2),
+        transaction.weight24k.toFixed(3),
+        transaction.weight21k.toFixed(3),
+        transaction.labourAmount.toFixed(3),
+        transaction.vatAmount.toFixed(3),
+        transaction.grandTotal.toFixed(3),
         transaction.invoiceNumber || '—',
         transaction.notes,
       ])
@@ -133,25 +133,25 @@ export default function CustomerLedgerDetail() {
       <div className="grid gap-4 lg:grid-cols-5">
         <Card className="space-y-2">
           <p className="text-sm font-medium text-slate-500">Gold Received</p>
-          <p className="text-2xl font-semibold text-gold">{summary.goldReceivedTotal.toFixed(2)}g</p>
+          <p className="text-2xl font-semibold text-gold">{summary.goldReceivedTotal.toFixed(3)}g</p>
         </Card>
         <Card className="space-y-2">
           <p className="text-sm font-medium text-slate-500">Gold Given</p>
-          <p className="text-2xl font-semibold text-slate-950">{summary.goldGivenTotal.toFixed(2)}g</p>
+          <p className="text-2xl font-semibold text-slate-950">{summary.goldGivenTotal.toFixed(3)}g</p>
         </Card>
         <Card className="space-y-2">
           <p className="text-sm font-medium text-slate-500">Balance</p>
           <p className={`text-2xl font-semibold ${summary.balance >= 0 ? 'text-green-600' : 'text-rose-600'}`}>
-            {summary.balance.toFixed(2)}g
+            {summary.balance.toFixed(3)}g
           </p>
         </Card>
         <Card className="space-y-2">
           <p className="text-sm font-medium text-slate-500">Labour (SAR)</p>
-          <p className="text-2xl font-semibold text-slate-950">{summary.labourTotal.toFixed(2)}</p>
+          <p className="text-2xl font-semibold text-slate-950">{summary.labourTotal.toFixed(3)}</p>
         </Card>
         <Card className="space-y-2">
           <p className="text-sm font-medium text-slate-500">VAT (SAR)</p>
-          <p className="text-2xl font-semibold text-slate-950">{summary.vatTotal.toFixed(2)}</p>
+          <p className="text-2xl font-semibold text-slate-950">{summary.vatTotal.toFixed(3)}</p>
         </Card>
       </div>
 
@@ -220,14 +220,14 @@ export default function CustomerLedgerDetail() {
                   <td className="px-4 py-4 text-sm text-slate-700">{entry.direction === 'receive' ? 'Gold Received' : 'Gold Given'}</td>
                   <td className="px-4 py-4 text-sm text-slate-700 capitalize">{entry.entryMode}</td>
                   <td className="px-4 py-4 text-sm text-slate-700">{entry.formulaMethod}</td>
-                  <td className="px-4 py-4 text-sm text-slate-700">{entry.weight24k.toFixed(2)}</td>
-                  <td className="px-4 py-4 text-sm text-slate-700">{entry.weight21k.toFixed(2)}</td>
-                  <td className="px-4 py-4 text-sm text-slate-700">{entry.labourWeight21k.toFixed(2)}</td>
-                  <td className="px-4 py-4 text-sm text-slate-700">{entry.labourRate.toFixed(2)}</td>
-                  <td className="px-4 py-4 text-sm text-slate-700">{entry.labourAmount.toFixed(2)}</td>
-                  <td className="px-4 py-4 text-sm text-slate-700">{entry.vatAmount.toFixed(2)}</td>
-                  <td className={`px-4 py-4 text-sm font-semibold ${entry.runningBalance >= 0 ? 'text-green-600' : 'text-rose-600'}`}>{entry.runningBalance.toFixed(2)}g</td>
-                  <td className="px-4 py-4 text-sm font-semibold text-slate-950">{entry.grandTotal.toFixed(2)}</td>
+                  <td className="px-4 py-4 text-sm text-slate-700">{entry.weight24k.toFixed(3)}</td>
+                  <td className="px-4 py-4 text-sm text-slate-700">{entry.weight21k.toFixed(3)}</td>
+                  <td className="px-4 py-4 text-sm text-slate-700">{entry.labourWeight21k.toFixed(3)}</td>
+                  <td className="px-4 py-4 text-sm text-slate-700">{entry.labourRate.toFixed(3)}</td>
+                  <td className="px-4 py-4 text-sm text-slate-700">{entry.labourAmount.toFixed(3)}</td>
+                  <td className="px-4 py-4 text-sm text-slate-700">{entry.vatAmount.toFixed(3)}</td>
+                  <td className={`px-4 py-4 text-sm font-semibold ${entry.runningBalance >= 0 ? 'text-green-600' : 'text-rose-600'}`}>{entry.runningBalance.toFixed(3)}g</td>
+                  <td className="px-4 py-4 text-sm font-semibold text-slate-950">{entry.grandTotal.toFixed(3)}</td>
                   <td className="px-4 py-4 text-sm text-slate-700">{entry.invoiceNumber || '—'}</td>
                   <td className="px-4 py-4 text-sm text-slate-700">{entry.enteredByName || '—'}</td>
                   <td className="px-4 py-4 text-sm text-slate-700">{entry.updatedByName || '—'}</td>
@@ -251,18 +251,18 @@ export default function CustomerLedgerDetail() {
                     <span className="font-medium text-slate-900">Type:</span> {entry.entryMode}
                   </p>
                   <p>
-                    <span className="font-medium text-slate-900">21K:</span> {entry.weight21k.toFixed(2)}g
+                    <span className="font-medium text-slate-900">21K:</span> {entry.weight21k.toFixed(3)}g
                   </p>
                   {entry.labourAmount > 0 && (
                     <p>
-                      <span className="font-medium text-slate-900">Labour:</span> {entry.labourAmount.toFixed(2)} SAR
+                      <span className="font-medium text-slate-900">Labour:</span> {entry.labourAmount.toFixed(3)} SAR
                     </p>
                   )}
                   <p>
-                    <span className="font-medium text-slate-900">Running balance:</span> {entry.runningBalance.toFixed(2)}g
+                    <span className="font-medium text-slate-900">Running balance:</span> {entry.runningBalance.toFixed(3)}g
                   </p>
                   <p>
-                    <span className="font-medium text-slate-900">Total:</span> {entry.grandTotal.toFixed(2)} SAR
+                    <span className="font-medium text-slate-900">Total:</span> {entry.grandTotal.toFixed(3)} SAR
                   </p>
                   {entry.invoiceNumber && (
                     <p>
@@ -311,15 +311,15 @@ export default function CustomerLedgerDetail() {
             <div className="grid gap-3 md:grid-cols-3">
               <div className="rounded-2xl bg-slate-50 p-4">
                 <p className="text-sm text-slate-600">Gold received</p>
-                <p className="mt-2 text-lg font-semibold text-slate-900">{summary.goldReceivedTotal.toFixed(2)}g</p>
+                <p className="mt-2 text-lg font-semibold text-slate-900">{summary.goldReceivedTotal.toFixed(3)}g</p>
               </div>
               <div className="rounded-2xl bg-slate-50 p-4">
                 <p className="text-sm text-slate-600">Gold given</p>
-                <p className="mt-2 text-lg font-semibold text-slate-900">{summary.goldGivenTotal.toFixed(2)}g</p>
+                <p className="mt-2 text-lg font-semibold text-slate-900">{summary.goldGivenTotal.toFixed(3)}g</p>
               </div>
               <div className="rounded-2xl bg-slate-50 p-4">
                 <p className="text-sm text-slate-600">Balance</p>
-                <p className={`mt-2 text-lg font-semibold ${summary.balance >= 0 ? 'text-green-600' : 'text-rose-600'}`}>{summary.balance.toFixed(2)}g</p>
+                <p className={`mt-2 text-lg font-semibold ${summary.balance >= 0 ? 'text-green-600' : 'text-rose-600'}`}>{summary.balance.toFixed(3)}g</p>
               </div>
             </div>
             <div className="overflow-x-auto">
@@ -341,10 +341,10 @@ export default function CustomerLedgerDetail() {
                       <td className="px-3 py-3">{formatDisplayDate(entry.date)}</td>
                       <td className="px-3 py-3">{entry.direction === 'receive' ? 'Gold Received' : 'Gold Given'}</td>
                       <td className="px-3 py-3">{entry.entryMode}</td>
-                      <td className="px-3 py-3">{entry.weight21k.toFixed(2)}g</td>
-                      <td className="px-3 py-3">SAR {entry.labourAmount.toFixed(2)}</td>
-                      <td className="px-3 py-3">SAR {entry.vatAmount.toFixed(2)}</td>
-                      <td className="px-3 py-3 font-semibold">SAR {entry.grandTotal.toFixed(2)}</td>
+                      <td className="px-3 py-3">{entry.weight21k.toFixed(3)}g</td>
+                      <td className="px-3 py-3">SAR {entry.labourAmount.toFixed(3)}</td>
+                      <td className="px-3 py-3">SAR {entry.vatAmount.toFixed(3)}</td>
+                      <td className="px-3 py-3 font-semibold">SAR {entry.grandTotal.toFixed(3)}</td>
                     </tr>
                   ))}
                 </tbody>

@@ -4,6 +4,7 @@ import { formulaMethods, type FormulaMethod } from '../types/entry'
 import { loadSettings } from '../services/entryService'
 import type { WorkshopSettings } from '../types/settings'
 import { useLanguage } from '../context/LanguageContext'
+import { roundGoldValue } from '../utils/gold'
 
 function parseDecimal(value: string) {
   const parsed = Number.parseFloat(value)
@@ -11,7 +12,7 @@ function parseDecimal(value: string) {
 }
 
 function formatNumber(value: number) {
-  return Number.isFinite(value) ? value.toFixed(2) : '0.00'
+  return Number.isFinite(value) ? value.toFixed(3) : '0.000'
 }
 
 export default function GoldCalculator() {
@@ -31,12 +32,12 @@ export default function GoldCalculator() {
   }, [])
 
   const conversionFormula = formulaMethods[formulaMethod]
-  const twentyOneKResult = useMemo(() => parseDecimal(twentyFourKInput) * conversionFormula.factor, [conversionFormula.factor, twentyFourKInput])
-  const twentyFourKResult = useMemo(() => parseDecimal(twentyOneKInput) * conversionFormula.reverseFactor, [conversionFormula.reverseFactor, twentyOneKInput])
-  const labourAmount = useMemo(() => parseDecimal(labourWeight) * parseDecimal(labourRate), [labourRate, labourWeight])
+  const twentyOneKResult = useMemo(() => roundGoldValue(parseDecimal(twentyFourKInput) * conversionFormula.factor), [conversionFormula.factor, twentyFourKInput])
+  const twentyFourKResult = useMemo(() => roundGoldValue(parseDecimal(twentyOneKInput) * conversionFormula.reverseFactor), [conversionFormula.reverseFactor, twentyOneKInput])
+  const labourAmount = useMemo(() => roundGoldValue(parseDecimal(labourWeight) * parseDecimal(labourRate)), [labourRate, labourWeight])
   const vatPercentage = settings?.vatPercentage ?? 15
-  const vatAmount = useMemo(() => labourAmount * (vatPercentage / 100), [labourAmount, vatPercentage])
-  const grandTotal = useMemo(() => labourAmount + vatAmount, [labourAmount, vatAmount])
+  const vatAmount = useMemo(() => roundGoldValue(labourAmount * (vatPercentage / 100)), [labourAmount, vatPercentage])
+  const grandTotal = useMemo(() => roundGoldValue(labourAmount + vatAmount), [labourAmount, vatAmount])
 
   const handleCashFieldChange = (field: 'cashIn' | 'cashOut' | 'balance', value: string) => {
     const numericValue = parseDecimal(value)
@@ -102,7 +103,7 @@ export default function GoldCalculator() {
                 key={key}
                 type="button"
                 onClick={() => setFormulaMethod(key as FormulaMethod)}
-                className={`rounded-2xl border px-3 py-2 text-sm font-medium transition ${formulaMethod === key ? 'border-gold bg-gold text-black' : 'border-slate-200 bg-white text-slate-700 hover:border-gold'}`}
+                className={`rounded-2xl border px-3 py-2 text-sm font-semibold transition ${formulaMethod === key ? 'border-emerald-500/40 bg-[#0f172a] text-white shadow-[0_0_0_1px_rgba(16,185,129,0.35),0_0_16px_rgba(16,185,129,0.16)]' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-100'}`}
               >
                 {key === 'method1' ? ui.formulaOptions.method1 : key === 'method2' ? ui.formulaOptions.method2 : ui.formulaOptions.method3}
               </button>
