@@ -281,7 +281,7 @@ export default function Customers() {
               <p className="text-sm text-slate-600">Search or select a customer to view that customer&apos;s totals and transaction history.</p>
             ) : (
               <div className="space-y-5">
-                <div className="flex flex-col gap-4 rounded-3xl border border-slate-200 bg-slate-50/70 p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-3">
                     {activeCustomer.photo ? (
                       <img src={activeCustomer.photo} alt={activeCustomer.fullName} className="h-14 w-14 rounded-full object-cover" />

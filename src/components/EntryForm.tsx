@@ -219,7 +219,7 @@ export function EntryForm({ entry, customers, settings, onSave, onCancel }: Entr
           <label className="grid gap-2 text-sm text-slate-700">
             <span>{t('entryForm.customer')}</span>
             {customers.length === 0 ? (
-              <div className="space-y-3 rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-4">
+              <div className="space-y-3 rounded-2xl border border-dashed border-slate-300 bg-white p-4">
                 <p className="text-sm text-slate-600">{t('entryForm.createCustomerBefore')}</p>
                 <Button type="button" variant="outline" onClick={() => navigate('/customers')}>
                   {t('entryForm.createCustomer')}
@@ -388,7 +388,7 @@ export function EntryForm({ entry, customers, settings, onSave, onCancel }: Entr
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="w-full rounded-3xl border-2 border-dashed border-slate-300 bg-slate-50 px-4 py-8 text-center text-sm text-slate-600 transition hover:border-gold hover:bg-gold/5"
+            className="w-full rounded-3xl border-2 border-dashed border-slate-300 bg-white px-4 py-8 text-center text-sm text-slate-600 transition hover:border-gold hover:bg-gold/5"
           >
             {t('entryForm.uploadPhotoHint')}
           </button>

@@ -56,7 +56,7 @@ export default function CustomerLedger() {
             const summary = ledgerData[customer.id]
             return (
               <Link key={customer.id} to={`/customer-ledger/${customer.id}`}>
-                <Card className="h-full transition hover:-translate-y-1 hover:shadow-lg">
+                <Card className="h-full bg-white transition hover:-translate-y-1 hover:shadow-lg">
                   <div className="flex items-start justify-between gap-3 mb-4">
                     <div className="flex-1">
                       <h2 className="text-lg font-semibold text-slate-950 dark:text-white">{customer.fullName}</h2>

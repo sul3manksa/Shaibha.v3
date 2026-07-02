@@ -111,7 +111,7 @@ export default function AuthPage() {
   if (!isReady) return null
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(22,163,74,0.16),_transparent_36%),linear-gradient(135deg,_#f8fafc,_#f3fbf4)] p-4 text-slate-900 transition-colors duration-200 dark:bg-[radial-gradient(circle_at_top,_rgba(22,163,74,0.18),_transparent_36%),linear-gradient(135deg,_#020617,_#111827)] dark:text-slate-100 md:p-8" dir={isUrdu ? 'rtl' : 'ltr'}>
+    <div className="min-h-screen bg-white p-4 text-slate-900 transition-colors duration-200 dark:bg-[radial-gradient(circle_at_top,_rgba(22,163,74,0.18),_transparent_36%),linear-gradient(135deg,_#020617,_#111827)] dark:text-slate-100 md:p-8" dir={isUrdu ? 'rtl' : 'ltr'}>
       <div className="mx-auto flex max-w-5xl flex-col gap-6 rounded-[32px] border border-slate-200 bg-white/90 p-4 shadow-[0_24px_60px_rgba(15,23,42,0.08)] backdrop-blur-xl dark:border-slate-700 dark:bg-slate-900/90 md:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>

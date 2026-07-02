@@ -31,7 +31,7 @@ export function Modal({ open, title, description, children, onClose }: ModalProp
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        className="relative max-h-[94vh] w-full max-w-4xl overflow-hidden rounded-[24px] bg-white p-1 shadow-soft dark:bg-slate-900"
+        className="relative max-h-[94vh] w-full max-w-4xl overflow-hidden rounded-[24px] bg-white p-1 text-slate-900 shadow-soft dark:bg-slate-900 dark:text-slate-100"
         onMouseDown={(event) => event.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-4 py-4 sm:px-6">

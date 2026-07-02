@@ -86,14 +86,14 @@ export default function ActivityLog() {
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           <label className="space-y-2 text-sm text-slate-700">
             <span className="block font-medium">Search</span>
-            <div className="flex items-center rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2">
+            <div className="flex items-center rounded-2xl border border-slate-200 bg-white px-3 py-2">
               <Search className="mr-2 h-4 w-4 text-slate-400" />
               <input className="w-full bg-transparent text-sm outline-none" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search details" />
             </div>
           </label>
           <label className="space-y-2 text-sm text-slate-700">
             <span className="block font-medium">Action</span>
-            <select className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2 outline-none" value={actionFilter} onChange={(event) => setActionFilter(event.target.value)}>
+            <select className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 outline-none text-slate-900" value={actionFilter} onChange={(event) => setActionFilter(event.target.value)}>
               <option value="all">All actions</option>
               <option value="Customer added">Customer added</option>
               <option value="Customer edited">Customer edited</option>
@@ -111,11 +111,11 @@ export default function ActivityLog() {
           </label>
           <label className="space-y-2 text-sm text-slate-700">
             <span className="block font-medium">Start date</span>
-            <input type="date" className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2 outline-none" value={startDate} onChange={(event) => setStartDate(event.target.value)} />
+            <input type="date" className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 outline-none text-slate-900" value={startDate} onChange={(event) => setStartDate(event.target.value)} />
           </label>
           <label className="space-y-2 text-sm text-slate-700">
             <span className="block font-medium">End date</span>
-            <input type="date" className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2 outline-none" value={endDate} onChange={(event) => setEndDate(event.target.value)} />
+            <input type="date" className="w-full rounded-2xl border border-slate-200 bg-white px-3 py-2 outline-none text-slate-900" value={endDate} onChange={(event) => setEndDate(event.target.value)} />
           </label>
         </div>
       </Card>

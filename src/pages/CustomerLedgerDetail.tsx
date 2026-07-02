@@ -162,7 +162,7 @@ export default function CustomerLedgerDetail() {
             <p className="mt-1 text-sm text-slate-600">All entries for this customer sorted by newest first</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center rounded-full border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
+            <div className="flex items-center rounded-full border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700">
               <Search className="mr-2 h-4 w-4 text-slate-400" />
               <input
                 className="w-full bg-transparent text-sm outline-none"
@@ -240,7 +240,7 @@ export default function CustomerLedgerDetail() {
         {filteredTransactions.length > 0 && (
           <div className="grid gap-4 sm:hidden">
             {filteredTransactions.map((entry) => (
-              <div key={entry.id} className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm">
+              <div key={entry.id} className="rounded-2xl border border-slate-200 bg-white p-4 text-sm">
                 <div className="mb-3 flex items-center justify-between">
                   <span className="font-semibold text-slate-900">{formatDisplayDate(entry.date)}</span>
                   <span className="rounded-full bg-gold/10 px-2 py-1 text-xs font-semibold text-gold">{entry.direction === 'receive' ? 'Gold Received' : 'Gold Given'}</span>

@@ -76,7 +76,7 @@ export default function EntriesPage() {
       <Card className="space-y-4">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex flex-1 flex-col gap-3 sm:flex-row">
-            <div className="flex items-center rounded-full border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600 shadow-sm sm:w-72">
+            <div className="flex items-center rounded-full border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 shadow-sm sm:w-72">
               <Search className="mr-2 h-4 w-4 text-slate-400" />
               <input
                 className="w-full bg-transparent text-sm outline-none"

@@ -116,7 +116,7 @@ export default function UserManagementPage() {
           <Input label={isUrdu ? 'پاس ورڈ' : 'Password'} type="password" value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} />
           <label className="grid gap-2 text-sm text-slate-700">
             <span>{isUrdu ? 'کردار' : 'Role'}</span>
-            <select value={form.role} onChange={(event) => setForm({ ...form, role: event.target.value as UserRole })} className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900">
+            <select value={form.role} onChange={(event) => setForm({ ...form, role: event.target.value as UserRole })} className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900">
               <option value="Super Admin">{isUrdu ? 'سپر ایڈمن' : 'Super Admin'}</option>
               <option value="Admin">{isUrdu ? 'ایڈمن' : 'Admin'}</option>
               <option value="Staff">{isUrdu ? 'اسٹاف' : 'Staff'}</option>
@@ -124,7 +124,7 @@ export default function UserManagementPage() {
           </label>
           <label className="grid gap-2 text-sm text-slate-700">
             <span>{isUrdu ? 'حالت' : 'Status'}</span>
-            <select value={form.status} onChange={(event) => setForm({ ...form, status: event.target.value as AccountStatus })} className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900">
+            <select value={form.status} onChange={(event) => setForm({ ...form, status: event.target.value as AccountStatus })} className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900">
               <option value="Approved">{isUrdu ? 'منظور' : 'Approved'}</option>
               <option value="Pending">{isUrdu ? 'زیر التواء' : 'Pending'}</option>
               <option value="Disabled">{isUrdu ? 'غیر فعال' : 'Disabled'}</option>
@@ -140,7 +140,7 @@ export default function UserManagementPage() {
         <h2 className="text-xl font-semibold text-slate-950">{isUrdu ? 'زیر التواء اکاؤنٹس' : 'Pending accounts'}</h2>
         <div className="space-y-3">
           {pendingUsers.length === 0 ? <p className="text-sm text-slate-600">{isUrdu ? 'کوئی زیر التواء اکاؤنٹ نہیں۔' : 'No pending accounts.'}</p> : pendingUsers.map((user) => (
-            <div key={user.id} className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 md:flex-row md:items-center md:justify-between">
+            <div key={user.id} className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 md:flex-row md:items-center md:justify-between">
               <div>
                 <p className="font-semibold text-slate-900">{user.fullName} ({user.username})</p>
                 <p className="text-sm text-slate-600">{user.email}</p>
@@ -159,7 +159,7 @@ export default function UserManagementPage() {
         <h2 className="text-xl font-semibold text-slate-950">{isUrdu ? 'تمام صارفین' : 'All users'}</h2>
         <div className="space-y-3">
           {users.map((user) => (
-            <div key={user.id} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+            <div key={user.id} className="rounded-2xl border border-slate-200 bg-white p-4">
               <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                 <div>
                   <p className="font-semibold text-slate-900">{user.fullName} · {user.role}</p>
@@ -185,7 +185,7 @@ export default function UserManagementPage() {
             <Input label={isUrdu ? 'ای میل' : 'Email'} value={selectedUser.email} onChange={(event) => updateSelectedUser({ email: event.target.value })} />
             <label className="grid gap-2 text-sm text-slate-700">
               <span>{isUrdu ? 'کردار' : 'Role'}</span>
-              <select value={selectedUser.role} onChange={(event) => updateSelectedUser({ role: event.target.value as UserRole })} className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900">
+              <select value={selectedUser.role} onChange={(event) => updateSelectedUser({ role: event.target.value as UserRole })} className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900">
                 <option value="Super Admin">{isUrdu ? 'سپر ایڈمن' : 'Super Admin'}</option>
                 <option value="Admin">{isUrdu ? 'ایڈمن' : 'Admin'}</option>
                 <option value="Staff">{isUrdu ? 'اسٹاف' : 'Staff'}</option>

@@ -271,7 +271,7 @@ export default function Reports() {
         </div>
 
         {reportPayload.entries.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-600">
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center text-sm text-slate-700">
             {t('reports.noEntries')}
           </div>
         ) : (

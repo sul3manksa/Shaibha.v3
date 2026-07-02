@@ -23,7 +23,7 @@ export function ConfirmDialog({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4">
-      <div className="w-full max-w-xl rounded-[32px] bg-white p-8 shadow-soft">
+      <div className="w-full max-w-xl rounded-[32px] bg-white p-8 text-slate-900 shadow-soft dark:bg-slate-900 dark:text-slate-100">
         <div className="space-y-4">
           <div>
             <h3 className="text-xl font-semibold text-slate-900">{title}</h3>

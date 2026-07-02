@@ -33,7 +33,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: linear-gradient(135deg, #f8fafc 0%, #f5fbf7 45%, #eefbf2 100%);
+  background: #ffffff;
   color: #111827;
   transition: background-color 0.25s ease, color 0.25s ease;
   font-size: 1rem;
@@ -101,6 +101,44 @@ html.app-large-text input,
 html.app-large-text textarea,
 html.app-large-text select {
   font-size: 0.95rem;
+}
+
+html:not(.dark) body,
+html:not(.dark) #root {
+  background-color: #ffffff !important;
+  color: #111111 !important;
+}
+
+html:not(.dark) [class*="text-slate-"] {
+  color: #111111 !important;
+}
+
+html:not(.dark) .border-slate-200,
+html:not(.dark) .border-slate-300,
+html:not(.dark) .border-slate-400,
+html:not(.dark) .border-slate-500 {
+  border-color: #e2e8f0 !important;
+}
+
+html:not(.dark) [class*="bg-slate-"],
+html:not(.dark) [class*="bg-white"],
+html:not(.dark) [class*="bg-emerald-"],
+html:not(.dark) [class*="bg-blue-"],
+html:not(.dark) [class*="bg-rose-"],
+html:not(.dark) [class*="bg-amber-"] {
+  background-color: #ffffff !important;
+}
+
+html:not(.dark) [class*="bg-gradient-to"] {
+  background-image: none !important;
+  background-color: #ffffff !important;
+}
+
+html:not(.dark) input,
+html:not(.dark) textarea,
+html:not(.dark) select {
+  background-color: #ffffff !important;
+  color: #111111 !important;
 }
 
 html.dark [class*="text-slate-"],

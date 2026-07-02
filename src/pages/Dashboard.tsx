@@ -103,7 +103,7 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-5 sm:space-y-6">
-      <div className="rounded-[32px] border border-slate-200/80 bg-gradient-to-br from-white via-emerald-50/50 to-slate-50 p-5 shadow-[0_18px_45px_rgba(15,23,42,0.08)] dark:border-slate-700/80 dark:bg-gradient-to-br dark:from-slate-900 dark:via-emerald-950/30 dark:to-slate-900 sm:p-6">
+      <div className="rounded-[32px] border border-slate-200/80 bg-white p-5 text-slate-900 shadow-[0_18px_45px_rgba(15,23,42,0.08)] dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-100 sm:p-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-sm uppercase tracking-[0.3em] text-emerald-700 dark:text-emerald-400">Dashboard</p>
@@ -194,7 +194,7 @@ export default function Dashboard() {
               {recentEntries.map((entry) => {
                 const customer = customers.find((c) => c.id === entry.customerId)
                 return (
-                  <div key={entry.id} className="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-slate-50/80 p-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div key={entry.id} className="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-slate-900 dark:text-white">{customer?.fullName ?? 'Unknown'}</p>
                       <p className="text-xs text-slate-600 dark:text-slate-400">{formatDisplayDate(entry.date)}</p>
